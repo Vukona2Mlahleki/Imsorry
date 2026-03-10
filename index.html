@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    color:white;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* default fire background */
+.fire-bg{
+    background: linear-gradient(orange, red, darkred);
+}
+
+/* final pink background */
+.pink-bg{
+    background: linear-gradient(pink, hotpink);
+}
+
+/* emoji background */
+.emoji-bg::before{
+    content:"😡🔥😡🔥😡🔥😡🔥😡🔥😡🔥";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    font-size:60px;
+    opacity:0.15;
+    pointer-events:none;
+}
+
+/* sad heart emoji background */
+.sad-bg::before{
+    content:"😢💔💗😢💔💗😢💔💗😢💔💗";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    font-size:60px;
+    opacity:0.2;
+    pointer-events:none;
+}
+
+.container{
+    background:rgba(0,0,0,0.6);
+    padding:30px;
+    border-radius:10px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+    margin:10px;
+    cursor:pointer;
+    border:none;
+    border-radius:5px;
+}
+
+input{
+    padding:10px;
+    width:70%;
+    font-size:16px;
+    margin:10px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+</style>
+
+</head>
+<body class="fire-bg emoji-bg">
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<h1>I'm Sorry 😔</h1>
+<h2>Are you angry???</h2>
+
+<button onclick="nextPage()">Yes</button>
+<button onclick="nextPage()">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h2>Tell me why you're angry</h2>
+
+<input type="text" placeholder="Type your reason here...">
+
+<br>
+
+<button onclick="showMessage()">thats why im angry</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<h2>😢💗</h2>
+
+<p>I can't read your reason because I can't access it since I'm a beginner.</p>
+
+<h1>I'm sorry 💔</h1>
+</div>
+
+</div>
+
+<script>
+
+function nextPage(){
+document.getElementById("page1").classList.remove("active");
+document.getElementById("page2").classList.add("active");
+}
+
+function showMessage(){
+document.getElementById("page2").classList.remove("active");
+document.getElementById("page3").classList.add("active");
+
+document.body.classList.remove("fire-bg","emoji-bg");
+document.body.classList.add("pink-bg","sad-bg");
+}
+
+</script>
+
+</body>
+</html>
